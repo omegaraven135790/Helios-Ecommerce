@@ -1,0 +1,24 @@
+"use client";
+import Link from "next/link";
+import React from 'react'
+import Image from "next/image";
+const Navbar = () => {
+  return (
+    <nav className="bg-[#EE96494C] text-text-color w-full fixed top-0 left-0 z-50 pt-5 pb-4 flex items-center justify-between backdrop-blur-xs">
+        <div className="container mx-auto ml-6">
+            <div className="flex items-center space-x-2">
+                <Image src="/logo.svg" alt="Logo" width={75} height={75}  className="w-auto h-[50px]"></Image>
+                <h1 className="text-3xl font-header mb-[-5px] tracking-[0.15em]">Helios</h1>
+            </div>
+        </div>
+        <div className="flex items-center space-x-4 mr-6">
+                    <Link href="/" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Home</Link>
+                    <Link href="/products" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Products</Link>
+                    <Link href="/about" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">About</Link>
+                    <Link href="/contact" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Contact</Link>
+        </div>
+    </nav>
+  )
+}
+
+export default Navbar

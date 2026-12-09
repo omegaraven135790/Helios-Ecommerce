@@ -1,26 +1,60 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root{
+  --background-color:#fcf5db;
+  --text-color:#0d3b66;
+  --primary-color:#f4d35e;
+  --secondary-color:#ee964b;
+  --accent-color:#f95738;
+
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme{
+  --color-background-color: var(--background-color);
+  --color-text-color: var(--text-color);
+  --color-primary-color: var(--primary-color);
+  --color-secondary-color: var(--secondary-color);
+  --color-accent-color: var(--accent-color);
+  --font-header: var(--font-archivo-black), sans-serif;
+
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components{
+  .landing-image-container{
+    @apply w-[100vw] ;
   }
+  .image-row{
+    @apply flex flex-wrap justify-center gap-15;
+  }
+
+  .landing-image{
+    @apply h-[600px] rounded-lg shadow-lg transition-transform duration-300 ease-in-out transform hover:scale-105 hover:rotate-1 hover:shadow-2xl mx-[10px] ;
+  }
+  .category-button{
+    @apply rounded-full
+  }
+
+  
+}
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.scrolling-image-row {
+  display: flex;
+  animation: scroll 20s linear infinite;
 }
+
+.category-image{
+    @apply rounded-full object-cover w-[250px] h-[250px];
+
+    &:hover{
+      /* outline: 15px solid var(--color-accent-color); */
+      border: 15px solid var(--color-accent-color);
+    }
+  }
