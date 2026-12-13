@@ -8,7 +8,9 @@
   --primary-color:#f4d35e;
   --secondary-color:#ee964b;
   --accent-color:#f95738;
-
+  /* added */
+  --surface-color:#fffaec;
+  --deep-color:#082a4a;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -19,33 +21,43 @@
   --color-primary-color: var(--primary-color);
   --color-secondary-color: var(--secondary-color);
   --color-accent-color: var(--accent-color);
+  --color-surface-color: var(--surface-color);
+  --color-deep-color: var(--deep-color);
   --font-header: var(--font-archivo-black), sans-serif;
+}
 
+@layer base{
+  html{ scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body{ background-color: var(--background-color); color: var(--text-color); }
+  ::selection{ background: var(--primary-color); color: var(--text-color); }
+  :focus-visible{ outline: 3px solid var(--accent-color); outline-offset: 3px; }
 }
 
 @layer components{
-  .landing-image-container{
-    @apply w-[100vw] ;
-  }
-  .image-row{
-    @apply flex flex-wrap justify-center gap-15;
-  }
-
+  /* Hero */
+  .landing-image-container{ @apply w-full; }
+  .image-row{ @apply flex flex-wrap justify-center gap-4 px-4 pb-10 md:gap-6; }
+  .image-row > :nth-child(even){ @apply md:translate-y-10; }
   .landing-image{
-    @apply h-[600px] rounded-lg shadow-lg transition-transform duration-300 ease-in-out transform hover:scale-105 hover:rotate-1 hover:shadow-2xl mx-[10px] ;
+    @apply aspect-[3/4] h-auto w-[44vw] max-w-[300px] rounded-2xl border-2 border-text-color object-cover shadow-[6px_6px_0_0_var(--secondary-color)] transition-transform duration-300 ease-in-out hover:scale-105 hover:rotate-1 md:w-[22vw];
   }
-  .category-button{
-    @apply rounded-full
-    
-  }
-  
+  .highlight{ background: linear-gradient(transparent 60%, var(--primary-color) 60%); }
 
-  .section-header{
-    @apply text-3xl font-bold text-left mt-4 text-text-color ml-4;
+  /* Buttons */
+  .btn-primary, .btn-secondary{
+    @apply inline-flex items-center justify-center rounded-full border-2 border-text-color px-7 py-3 text-base font-bold text-text-color shadow-[4px_4px_0_0_var(--text-color)] transition duration-150 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--text-color)] active:translate-y-0.5 active:shadow-[2px_2px_0_0_var(--text-color)];
   }
+  .btn-primary{ @apply bg-primary-color; }
+  .btn-secondary{ @apply bg-background-color; }
 
-  
+  /* Headings */
+  .section-header{ @apply font-header text-3xl tracking-tight text-text-color md:text-4xl; }
+  .eyebrow{ @apply flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-text-color/70; }
+  .eyebrow::before{ content: ""; width: 0.75rem; height: 0.75rem; background: var(--accent-color); border-radius: 2px; }
+
+  .category-button{ @apply rounded-full }
 }
+
 @keyframes scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-100%); }
@@ -56,32 +68,26 @@
   animation: scroll 20s linear infinite;
 }
 
+/* Categories */
 .category-image{
-    @apply rounded-full object-cover w-[300px] h-[300px];
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, border 0.2s ease-in-out;
-
-    &:hover{
-      /* outline: 15px solid var(--color-accent-color); */
-      border: 15px solid var(--color-accent-color);
-    }
-  }
-.shop-button{
-    @apply text-lg font-bold text-left text-text-color pl-2 text-xl pl-5;
-    content:'→';
-    margin-left: 0px;
-
+  @apply aspect-square h-auto w-full max-w-[260px] rounded-full border-4 border-text-color object-cover;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+.category-link:hover .category-image{
+  transform: scale(1.04);
+  box-shadow: 0 0 0 10px var(--accent-color);
+}
+.shop-button{ @apply mt-5 text-lg font-bold text-text-color; }
 .shop-button::after{
   content: '→';
   display: inline-block;
-  margin-left: 5px;
+  margin-left: 6px;
   transition: transform 0.2s ease-in-out;
 }
+.category-link:hover .shop-button::after{ transform: translateX(8px); }
+.category-link:hover .shop-button{ text-decoration: underline; text-underline-offset: 4px; }
 
-.shop-button:hover::after{
-  transform: translateX(10px);
-}
-
-.shop-button:hover{
-  text-decoration: underline;
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .landing-image, .category-image, .btn-primary, .btn-secondary{ transition: none; }
 }

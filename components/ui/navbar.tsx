@@ -2,6 +2,8 @@
 import Link from "next/link";
 import React from 'react'
 import Image from "next/image";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 const Navbar = () => {
     const [loggedIn, setLoggedIn] = React.useState(false);
   return (
@@ -19,7 +21,8 @@ const Navbar = () => {
                     <Link href="/contact" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Contact</Link>
         </div>
         <div className="flex items-center space-x-4 mr-6 justify-self-end">
-            <Link href="/cart" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Cart</Link>
+            <Link href="/shop" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300"><FontAwesomeIcon icon={faBagShopping} size="2xl" />
+            </Link>
             {loggedIn ? (
                 <Link href="/profile" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Profile</Link>
             ) : (
