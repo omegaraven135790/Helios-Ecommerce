@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const heroImages = [
   { src: "/laptop-image.jpg", alt: "Featured laptop" },
   { src: "/laptop-image-2.jpg", alt: "Featured laptop, second model" },
-  { src: "/smart-watch.jpg", alt: "Smart watch" },
+  { src: "/smart-watch.jpg", alt: "watches" },
   { src: "/phone-image.jpg", alt: "Smartphone" },
 ];
 
@@ -25,7 +25,7 @@ const categories = [
   { slug: "desktops", label: "Desktops", src: "/desktop-image.jpg" },
   { slug: "laptops", label: "Laptops", src: "/laptop-image.jpg" },
   { slug: "phones", label: "Phones", src: "/phone-image.jpg" },
-  { slug: "smart-watches", label: "Smart Watches", src: "/smart-watch.jpg" },
+  { slug: "watches", label: "Smart Watches", src: "/smart-watch.jpg" },
 ];
 
 const faqs = [
