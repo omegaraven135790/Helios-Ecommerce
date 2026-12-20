@@ -17,8 +17,8 @@ const Navbar = () => {
         <div className="flex items-center space-x-4 ">
                     <Link href="/" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Home</Link>
                     <Link href="/products" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Products</Link>
-                    <Link href="/about" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">About</Link>
-                    <Link href="/contact" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Contact</Link>
+                    <Link href="/#about" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">About</Link>
+                    <Link href="/#contact" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Contact</Link>
         </div>
         <div className="flex items-center space-x-4 mr-6 justify-self-end">
             <Link href="/shop" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300"><FontAwesomeIcon icon={faBagShopping} size="2xl" />

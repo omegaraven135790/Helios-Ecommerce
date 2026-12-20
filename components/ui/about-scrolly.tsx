@@ -48,7 +48,7 @@ export default function AboutScrolly() {
   }, []);
 
   return (
-    <section className="about-section w-screen bg-gradient-to-br from-secondary-color to-primary-color py-16">
+    <section id="about" className="about-section w-screen scroll-mt-24 bg-gradient-to-br from-secondary-color to-primary-color py-16">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 md:grid-cols-2">
         {/* Desktop: images stay pinned and crossfade */}
         <div className="hidden md:block">

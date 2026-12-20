@@ -40,8 +40,9 @@ async function ShopContent({ searchParams }: ShopProps) {
 
   // The URL is user input: only accept slugs we know about
   const category = categories.some((c) => c.slug === raw) ? raw : undefined;
-
+  // <Suspense fallback={<p className="pt-30 text-center">Loading products…</p>}>
   const products = await getProducts(category);
+  
 
   return (
     <>

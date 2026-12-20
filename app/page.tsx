@@ -80,8 +80,8 @@ export default function Home() {
           ))}
         </div>
       </section>
-
       <AboutScrolly />
+      
 
       <ReviewsSection />
 

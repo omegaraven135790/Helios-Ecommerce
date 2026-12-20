@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "../db/db";
 import type {Prisma} from "@/lib/generated/prisma/client";
+import {cacheLife, cacheTag} from 'next/cache'
 
 const productCardFields = {
     id: true,
@@ -17,6 +18,9 @@ export type productCardData = Prisma.productGetPayload<{ select: typeof productC
 
 export async function getProducts(category?: string , page?: number): Promise<productCardData[]>
 {
+    "use cache"
+    cacheTag("products");
+    cacheLife("hours"); // 1 hour
     if (category && !["laptops", "desktops", "smartphones", "watches", "other", "tablets"].includes(category)) {
         throw new Error(`Invalid category: ${category}`);
     }
