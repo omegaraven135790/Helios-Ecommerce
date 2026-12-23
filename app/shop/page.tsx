@@ -30,18 +30,25 @@ export default function Shop({ searchParams }: ShopProps) {
       <Suspense fallback={<p className="pt-30 text-center">Loading products…</p>}>
         <ShopContent searchParams={searchParams} />
       </Suspense>
+      <div className="pagination flex justify-center mt-10 gap-4">
+          <Suspense fallback={<p className="pt-30 text-center">Loading pages...</p>}>
+            <Pagination searchParams={searchParams} />
+          </Suspense>
+      </div>
+      
     </main>
   );
 }
 
 // Reads the URL and queries the database, so it must live inside <Suspense>
 async function ShopContent({ searchParams }: ShopProps) {
-  const { category: raw } = await searchParams;
+  const { category: raw ,page } = await searchParams;
+  const curpage = page && page > 0 ? page : 1;
 
   // The URL is user input: only accept slugs we know about
   const category = categories.some((c) => c.slug === raw) ? raw : undefined;
   // <Suspense fallback={<p className="pt-30 text-center">Loading products…</p>}>
-  const products = await getProducts(category);
+  const products = await getProducts(category,curpage);
   
 
   return (
@@ -79,8 +86,33 @@ async function ShopContent({ searchParams }: ShopProps) {
         </div>
       )}
         {/* add pagination */}
+        
     </>
   );
+}
+
+async function Pagination({searchParams}:ShopProps) {
+  const { category, page } = await searchParams;
+  // Ensure page is a valid number
+  let curpage = page && page > 0 ? page : 1;
+
+  return (
+    <>
+    <Link href={`/shop?category=${category ?? ""}&page=${curpage ? curpage - 1 : 1}`}
+      className={`px-4 py-2 rounded-md ${page && page > 1 ? "bg-blue-500 text-white hover:bg-blue-600" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+      aria-disabled={page && page > 1 ? undefined : true}
+    >
+      Previous
+    </Link>
+
+    <Link href={`/shop?category=${category ?? ""}&page=${curpage ? curpage + 1 : 2}`}
+      className={`px-4 py-2 rounded-md ${page ? "bg-blue-500 text-white hover:bg-blue-600" : "bg-gray-300 text-gray-500 cursor-not-allowed"}`}
+      aria-disabled={page ? undefined : true}
+    >
+      Next
+    </Link>
+    </>
+  )
 }
 
 
