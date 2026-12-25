@@ -15,6 +15,7 @@ const productCardFields = {
   price: true,
   image: true,
   stock: true,
+  slug: true,
 } satisfies Prisma.productSelect;
 
 export type productCardData = Prisma.productGetPayload<{ select: typeof productCardFields }>;
@@ -40,6 +41,17 @@ export async function getProducts(category?: string, page = 1): Promise<productC
     orderBy: [{ name: "asc" }, { id: "asc" }], // stable order, so pages never repeat or skip rows
     skip: (Math.max(1, page) - 1) * PAGE_SIZE,
     take: PAGE_SIZE,
+  });
+}
+
+export async function GetProductBySlug(slug: string): Promise<productCardData | null> {
+  "use cache";
+  cacheTag("products");
+  cacheLife("hours");
+
+  return db.product.findUnique({
+    where: { slug },
+    select: productCardFields,
   });
 }
 

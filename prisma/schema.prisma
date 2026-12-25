@@ -26,6 +26,7 @@ model user {
 
 model product {
   id String @id @default(uuid(7)) @db.Uuid
+  slug        String   @unique
   name        String
   description String?
   category    String?

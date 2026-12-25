@@ -43,6 +43,11 @@ function getSeedId(productId: number): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
+function getProductSlug(title: string, productId: number): string {
+  const base = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return `${base || "product"}-${productId}`;
+}
+
 async function fetchProducts(
   query: string,
   type: "search" | "category",
@@ -107,6 +112,7 @@ async function seed() {
       where: { id },
       create: {
         id,
+        slug: getProductSlug(product.title, product.id),
         name: product.title,
         description: product.description,
         category: product.category,
