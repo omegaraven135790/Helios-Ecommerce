@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import Navbar from "@/components/ui/navbar";
 import "@/components/ui/css/auth.css";
 
 // Only allow paths inside this site, so a crafted ?redirect= can't send users elsewhere
@@ -60,7 +59,7 @@ function SignupForm({ redirectTo }: { redirectTo?: string }) {
 
   return (
     <div className="auth-page min-h-screen">
-      <Navbar />
+      
       <div className="flex justify-center px-6 pb-16 pt-32">
         <form onSubmit={handleSubmit} className="auth-card w-full max-w-md space-y-5 p-8" noValidate={false}>
           <div>
@@ -115,7 +114,7 @@ function SignupForm({ redirectTo }: { redirectTo?: string }) {
           <p className="text-center text-sm">
             Already have an account?{" "}
             <Link
-              href={destination === "/" ? "/sign-in" : `/sign-in?redirect=${encodeURIComponent(destination)}`}
+              href={destination === "/" ? "/login" : `/login?redirect=${encodeURIComponent(destination)}`}
               className="font-bold underline underline-offset-4 hover:text-accent-color"
             >
               Sign in

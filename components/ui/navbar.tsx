@@ -3,7 +3,18 @@ import Link from "next/link";
 import React from 'react'
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
+import { faBagShopping, faCircleUser } from "@fortawesome/free-solid-svg-icons";
+import { Button } from "@/components/ui/button"
+import { authClient } from "@/lib/auth-client"; //import the auth client
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 const Navbar = () => {
     const [loggedIn, setLoggedIn] = React.useState(false);
   return (
@@ -24,13 +35,35 @@ const Navbar = () => {
             <Link href="/shop" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300"><FontAwesomeIcon icon={faBagShopping} size="2xl" />
             </Link>
             {loggedIn ? (
-                <Link href="/profile" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Profile</Link>
+                <DropdownMenu>
+                    <DropdownMenuTrigger render={<Button variant="ghost" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300"><FontAwesomeIcon icon={faCircleUser} size="2xl" /></Button>}>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>
+                            <Link href="/profile" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Profile</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                            <Button onClick={async() =>{
+                                await handleSignOut();
+                                setLoggedIn(false);
+                                
+                            }}>Sign Out</Button>
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
             ) : (
-                <Link href="/login" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Login / signup</Link>
+                <Link href="/login" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300"><FontAwesomeIcon icon={faCircleUser} size="2xl" /></Link>
             )}
         </div>
     </nav>
   )
+}
+
+async function handleSignOut() {
+    await authClient.signOut();
+
 }
 
 export default Navbar
