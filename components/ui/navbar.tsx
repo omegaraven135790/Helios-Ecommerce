@@ -16,7 +16,25 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 const Navbar = () => {
-    const [loggedIn, setLoggedIn] = React.useState(false);
+    // interface Session {
+    //         id: string;
+    //         createdAt: Date;
+    //         updatedAt: Date;
+    //         email: string;
+    //         emailVerified: boolean;
+    //         name: string;
+    //         image?: string | null | undefined;
+    // }
+
+    const {
+        data: session, 
+        isPending, //loading state
+        error, //error object
+        refetch //refetch the session
+    } = authClient.useSession() 
+    console.log("Session data:", session); // Log the session data for debugging
+
+
   return (
     <nav className="bg-[#EE96494C] text-text-color w-full fixed top-0 left-0 z-50 pt-5 pb-4 grid grid-cols-[1fr_auto_1fr] items-center backdrop-blur-sm">
         <div className=" ml-6">
@@ -34,23 +52,28 @@ const Navbar = () => {
         <div className="flex items-center space-x-4 mr-6 justify-self-end">
             <Link href="/shop" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300"><FontAwesomeIcon icon={faBagShopping} size="2xl" />
             </Link>
-            {loggedIn ? (
+            {session ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger render={<Button variant="ghost" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300"><FontAwesomeIcon icon={faCircleUser} size="2xl" /></Button>}>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-56">
-                        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                        <DropdownMenuGroup>
+                            <DropdownMenuLabel>{session.user.email}</DropdownMenuLabel>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem>
-                            <Link href="/profile" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Profile</Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
-                            <Button onClick={async() =>{
-                                await handleSignOut();
-                                setLoggedIn(false);
-                                
-                            }}>Sign Out</Button>
-                        </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <Link href="/profile" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">Profile</Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={handleSignOut} className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">
+                                sign out
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <Link href="/cart" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">cart</Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <Link href="/wishList" className="text-lg font-header hover:text-text-color/70 hover:underline transition duration-300">wishlist</Link>
+                            </DropdownMenuItem>
+                        </DropdownMenuGroup>
+                        
                     </DropdownMenuContent>
                 </DropdownMenu>
             ) : (
@@ -67,3 +90,5 @@ async function handleSignOut() {
 }
 
 export default Navbar
+
+
